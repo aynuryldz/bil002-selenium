@@ -8,12 +8,14 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class SecurePage {
 
+    private final WebDriver driver;
     private final WebDriverWait wait;
 
     private final By heading = By.cssSelector("h2");
     private final By logoutButton = By.cssSelector("a[href='/logout']");
 
     public SecurePage(WebDriver driver) {
+        this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
@@ -29,5 +31,9 @@ public class SecurePage {
         wait.until(
                 ExpectedConditions.elementToBeClickable(logoutButton)
         ).click();
+    }
+
+    public void open() {
+        driver.get("https://the-internet.herokuapp.com/secure");
     }
 }

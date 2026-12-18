@@ -1,10 +1,12 @@
 Feature: Acilir liste secim islemleri
 
   @SEL-04
-  Scenario: Acilir listenin baslangic durumu
+  Scenario: Acilir listenin baslangic durumu ve secim kurallari
     Given Acilir liste sayfasindayim
     Then "Please select an option" secili olmalidir
-
+    And Baslangic secenegi devre disi olmalidir
+    And Yalnizca Option 1 ve Option 2 secilebilir olmalidir
+    
   @SEL-05
   Scenario: Birinci secenegin secilmesi
     Given Acilir liste sayfasindayim

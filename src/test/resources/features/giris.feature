@@ -18,9 +18,11 @@ Feature: Kullanici girisi ve oturum yonetimi
       | tomsmith  | yanlis               | Your password is invalid! |
       |           | SuperSecretPassword! | Your username is invalid! |
 
-  @SEL-03
-  Scenario: Guvenli oturumun kapatilmasi
+    @SEL-03
+  Scenario: Oturum kapatildiktan sonra guvenli alana erisimin engellenmesi
     Given Giris sayfasindayim
     When "tomsmith" ve "SuperSecretPassword!" bilgileriyle giris yaparim
     And Oturumu kapatirim
     Then Giris sayfasina donmeliyim
+    When Guvenli alana tekrar erismeye calisirim
+    Then Guvenli alana erisim engellenmelidir
